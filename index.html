@@ -1211,7 +1211,9 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       white-space: nowrap;
-      min-width: 58px;
+      /* fixed column, in em so it scales with the date's font size;
+         wide enough for the widest date ("MAR 2026") */
+      flex: 0 0 6.4em;
       padding-top: 2px;
       font-variant-numeric: tabular-nums;
       transition: color var(--dur-base) var(--ease-fluid);
@@ -1326,7 +1328,6 @@
     }
 
     .hero-updates-list .update-date {
-      min-width: 50px;
       font-size: 0.65rem;
     }
 
