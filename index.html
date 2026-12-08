@@ -90,15 +90,7 @@
           "width": 210,
           "height": 210
         },
-        "email": "ddilshadur@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "WEB 3760, 72 Central Campus Dr",
-          "addressLocality": "Salt Lake City",
-          "addressRegion": "UT",
-          "postalCode": "84112",
-          "addressCountry": "US"
-        },
+        "email": ["dilshadur@hms.harvard.edu", "ddilshadur@gmail.com"],
         "affiliation": [
           { "@type": "Organization", "name": "HIDIVE Lab", "url": "https://hidivelab.org/" },
           { "@type": "CollegeOrUniversity", "name": "Harvard Medical School", "url": "https://hms.harvard.edu/" },
@@ -954,12 +946,57 @@
       box-shadow: none;
     }
 
-    .btn-email {
-      white-space: normal;
+    .sidebar-email {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.7rem 0.5rem 0.75rem;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+      color: var(--text-muted);
       text-align: center;
-      overflow-wrap: anywhere;
-      line-height: 1.35;
-      font-size: 0.76rem;
+    }
+
+    .sidebar-email-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.83rem;
+      font-weight: 500;
+    }
+
+    .sidebar-email svg {
+      flex-shrink: 0;
+      opacity: 0.82;
+    }
+
+    .sidebar-email-list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.1rem;
+      max-width: 100%;
+      font-size: 0.75rem;
+    }
+
+    /* Email addresses stay on one line when they fit; when they cannot
+       (narrow card or enlarged text), they break only at the <wbr> before "@". */
+    .sidebar-email a,
+    .contact-value a {
+      max-width: 100%;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+
+    .sidebar-email a {
+      color: inherit;
+      transition: color var(--dur-base) var(--ease-fluid);
+    }
+
+    .sidebar-email a:hover,
+    .sidebar-email a:focus-visible {
+      color: var(--accent-deep);
     }
 
     /* JOB BAR */
@@ -1242,7 +1279,7 @@
 
     .hero-updates-list {
       list-style: none;
-      max-height: 380px;
+      max-height: 600px;
       overflow-y: auto;
       border: 1px solid rgba(214, 219, 226, 0.72);
       border-radius: var(--radius-lg);
@@ -2008,7 +2045,7 @@
 
     .contact-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 3.85rem;
       align-items: start;
     }
@@ -2026,6 +2063,11 @@
       display: flex;
       flex-direction: column;
       gap: 1.1rem;
+    }
+
+    .contact-rows,
+    .contact-row > div:last-child {
+      min-width: 0;
     }
 
     .contact-row {
@@ -2267,7 +2309,7 @@
       }
 
       .hero-updates-list {
-        max-height: 280px;
+        max-height: 420px;
       }
 
       .section {
@@ -2433,9 +2475,8 @@
         background: transparent;
       }
 
-      .btn-email {
-        grid-column: auto;
-        padding-inline: 0.85rem;
+      .sidebar-email-head {
+        font-size: 0.74rem;
       }
 
       .job-bar-inner {
@@ -2486,7 +2527,7 @@
       }
 
       .hero-updates-list {
-        max-height: 320px;
+        max-height: 480px;
         scroll-snap-type: y proximity;
       }
 
@@ -3562,7 +3603,7 @@
 
     @media (min-width: 861px) {
       .hero-body {
-        grid-template-columns: minmax(0, 2.1fr) minmax(16rem, 1fr);
+        grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr);
         gap: 2rem;
       }
     }
@@ -3736,7 +3777,8 @@
       animation: intro-portrait 1.2s var(--ease-fluid) 0.18s both;
     }
 
-    html.intro .hero-sidebar-links .btn {
+    html.intro .hero-sidebar-links .btn,
+    html.intro .hero-sidebar-links .sidebar-email {
       animation: intro-rise-soft 0.8s var(--ease-fluid) both;
     }
 
@@ -3744,6 +3786,7 @@
     html.intro .hero-sidebar-links .btn:nth-child(2) { animation-delay: 0.53s; }
     html.intro .hero-sidebar-links .btn:nth-child(3) { animation-delay: 0.6s; }
     html.intro .hero-sidebar-links .btn:nth-child(4) { animation-delay: 0.67s; }
+    html.intro .hero-sidebar-links .sidebar-email { animation-delay: 0.67s; }
 
     /* Scroll reveals: individual items, never whole sections */
     html.motion .rv {
@@ -4216,7 +4259,7 @@
                 rel="noopener noreferrer">Nils Gehlenborg</a>.
             </p>
             <p class="hero-bio">
-              I earned my PhD in Computer Science from the <a href="https://www.cs.utah.edu/" target="_blank"
+              I am a computer scientist by training. I earned my PhD in Computer Science from the <a href="https://www.cs.utah.edu/" target="_blank"
                 rel="noopener noreferrer">Kahlert School of Computing</a>, <a class="utah-brand-link" href="https://www.utah.edu/"
                 target="_blank" rel="noopener noreferrer">University of Utah</a>, where I worked at the <a
                 href="https://sci.utah.edu/" target="_blank" rel="noopener noreferrer">Scientific Computing and
@@ -4247,6 +4290,8 @@
           <div class="hero-updates-wrap" id="updates" role="region" aria-labelledby="updates-heading">
             <h2 id="updates-heading" class="hero-updates-label">Recent Updates</h2>
             <ul class="hero-updates-list" role="list" tabindex="0" aria-label="Recent updates, scrollable">
+              <li class="update-item"><span class="update-date">Dec 2026</span><span class="update-text">Serving on the
+                  <strong>EuroVis 2027 Full Papers Program Committee</strong>.</span></li>
               <li class="update-item"><span class="update-date">Nov 2026</span><span class="update-text">Five of our papers were presented at IEEE VIS 2026 in Boston.
                 <a href="vis2026.html"><strong>Our talks at IEEE VIS 2026</strong></a>: papers, sessions, and summaries.</span></li>
               <li class="update-item"><span class="update-date">Nov 2026</span><span class="update-text">Gave a talk on annotation design at <a
@@ -4384,14 +4429,20 @@
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4" /><path d="M7.5 10.5v6" /><path d="M7.5 7.5v.01" /><path d="M11.5 16.5v-6" /><path d="M11.5 13.2c0-1.6 1.2-2.7 2.6-2.7s2.4 1 2.4 2.7v3.3" /></svg>
             LinkedIn
           </a>
-          <a href="mailto:ddilshadur@gmail.com" class="btn btn-outline btn-email">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              aria-hidden="true" style="flex-shrink:0;">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-              <polyline points="22,6 12,12 2,6" />
-            </svg>
-            ddilshadur@gmail.com
-          </a>
+          <div class="sidebar-email">
+            <span class="sidebar-email-head">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,12 2,6" />
+              </svg>
+              Email
+            </span>
+            <span class="sidebar-email-list">
+              <a href="mailto:dilshadur@hms.harvard.edu">dilshadur<wbr>@hms.harvard.edu</a>
+              <a href="mailto:ddilshadur@gmail.com">ddilshadur<wbr>@gmail.com</a>
+            </span>
+          </div>
         </div>
       </div>
     </section>
@@ -5316,6 +5367,8 @@
           <div>
             <div class="service-group-title">Conference &amp; Workshop Organization</div>
             <ul class="svc-list" role="list">
+              <li><span>Program Committee Member (Full Papers), Eurographics Conference on Visualization (EuroVis)</span><span
+                  class="svc-year">2027</span></li>
               <li><span>Program Committee Member (Short Papers), IEEE VIS</span><span class="svc-year">2026, 2025</span></li>
               <li><span>Technical Program Committee Member, IEEE EDUCON</span><span class="svc-year">2026, 2025</span>
               </li>
@@ -5331,11 +5384,13 @@
           <div>
             <div class="service-group-title">Peer Reviewing</div>
             <ul class="svc-list" role="list">
+              <li><span>IEEE Pacific Visualization Conference (IEEE PacificVis) — TVCG Journal Track and Conference
+                  Track</span><span class="svc-year">2027</span></li>
+              <li><span>ACM Intelligent User Interfaces (ACM IUI) — Posters</span><span class="svc-year">2027, 2026</span>
+              </li>
               <li><span>ACM SIGCHI Conference on Human Factors in Computing Systems (ACM CHI)</span><span
                   class="svc-year">2026, 2025</span></li>
               <li><span>IEEE Visualization and Visual Analytics (IEEE VIS)</span><span class="svc-year">2026, 2025</span></li>
-              <li><span>ACM Intelligent User Interfaces (ACM IUI) — Posters</span><span class="svc-year">2026</span>
-              </li>
               <li><span>IEEE Global Engineering Education Conference (IEEE EDUCON)</span><span class="svc-year">2026,
                   2025</span></li>
               <li><span>ACM Transactions on Computing Education (ACM TOCE)</span><span class="svc-year">2026</span></li>
@@ -5399,7 +5454,7 @@
         <div class="reveal">
           <h2 class="section-title">Contact</h2>
           <div class="contact-grid">
-            <p class="contact-intro">I enjoy a good conversation about research, life, and everything in between. I’m always excited to collaborate on interesting projects in visualization, visual analytics, human-computer interaction, and computing education. Feel free to
+            <p class="contact-intro">I enjoy a good conversation about research, life, and everything in between. I’m always excited to collaborate on interesting projects in data visualization, human-computer interaction, human-AI interaction, biomedical data analysis, and computing education. Feel free to
               reach out.</p>
             <div class="contact-rows">
               <div class="contact-row">
@@ -5410,18 +5465,7 @@
                   </svg></div>
                 <div>
                   <div class="contact-label">Email</div>
-                  <div class="contact-value"><a href="mailto:ddilshadur@gmail.com">ddilshadur@gmail.com</a></div>
-                </div>
-              </div>
-              <div class="contact-row">
-                <div class="contact-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg></div>
-                <div>
-                  <div class="contact-label">Office</div>
-                  <div class="contact-value">WEB 3760, 72 Central Campus Dr<br>Salt Lake City, UT 84112</div>
+                  <div class="contact-value"><a href="mailto:dilshadur@hms.harvard.edu">dilshadur<wbr>@hms.harvard.edu</a><br><a href="mailto:ddilshadur@gmail.com">ddilshadur<wbr>@gmail.com</a></div>
                 </div>
               </div>
               <div class="contact-row">
@@ -5456,7 +5500,7 @@
       <nav aria-label="Footer links">
         <ul class="footer-links" role="list">
           <li><a href="/cv/">CV</a></li>
-          <li><a href="mailto:ddilshadur@gmail.com">Email</a></li>
+          <li><a href="mailto:dilshadur@hms.harvard.edu">Email</a></li>
           <li><a href="https://scholar.google.com/citations?user=B2SW3msAAAAJ&hl=en" target="_blank"
               rel="noopener noreferrer">Scholar</a></li>
           <li><a href="https://github.com/dilshadurrahman58" target="_blank" rel="noopener noreferrer">GitHub</a></li>
@@ -5957,6 +6001,27 @@
       /* Recent updates: the same edge fades, vertically */
       const updates = document.querySelector('.hero-updates-list');
       if (updates) {
+        /* Show a set number of whole entries (plus a peek of the next one),
+           never taller than 75% of the screen. The CSS max-height is the fallback. */
+        const fitUpdates = () => {
+          const items = updates.children;
+          const w = window.innerWidth;
+          const count = w > 860 ? 5 : w > 620 ? 6 : 5;
+          if (items.length <= count) { updates.style.maxHeight = 'none'; return; }
+          const listTop = updates.getBoundingClientRect().top - updates.scrollTop;
+          const lastBottom = items[count - 1].getBoundingClientRect().bottom - listTop;
+          const peek = 28;
+          const cap = Math.round(window.innerHeight * 0.75);
+          updates.style.maxHeight = Math.min(Math.ceil(lastBottom + peek), Math.max(cap, 240)) + 'px';
+        };
+        let fitFrame = 0;
+        const scheduleFit = () => {
+          cancelAnimationFrame(fitFrame);
+          fitFrame = requestAnimationFrame(() => { fitUpdates(); vEdges(); });
+        };
+        window.addEventListener('resize', scheduleFit);
+        window.addEventListener('load', scheduleFit);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleFit);
         const vEdges = () => {
           const max = updates.scrollHeight - updates.clientHeight;
           updates.classList.toggle('can-scroll-up', max > 2 && updates.scrollTop > 2);
@@ -5965,6 +6030,7 @@
         updates.addEventListener('scroll', vEdges, { passive: true });
         window.addEventListener('resize', vEdges);
         if ('ResizeObserver' in window) new ResizeObserver(vEdges).observe(updates);
+        fitUpdates();
         vEdges();
       }
     })();
