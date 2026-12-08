@@ -1184,7 +1184,7 @@
 
     .update-item {
       display: flex;
-      gap: 1rem;
+      gap: 1.1rem;
       padding: 0.82rem 1.12rem;
       border-bottom: 1px solid var(--divider-subtle);
       align-items: flex-start;
@@ -1211,9 +1211,10 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       white-space: nowrap;
-      /* fixed column, in em so it scales with the date's font size;
-         wide enough for the widest date ("MAR 2026") */
-      flex: 0 0 6.4em;
+      /* date column: at least wide enough for "MAR 2026" so the sentences line
+         up, and it grows (never overlaps the gap) if a font renders wider */
+      flex: 0 0 auto;
+      min-width: 6.4em;
       padding-top: 2px;
       font-variant-numeric: tabular-nums;
       transition: color var(--dur-base) var(--ease-fluid);
